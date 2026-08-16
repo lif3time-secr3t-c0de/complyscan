@@ -1,0 +1,89 @@
+name: Phoxsee Privacy Compliance Gate
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'Target URL to scan'
+        required: false
+        default: 'https://your-staging.example.com'
+
+jobs:
+  privacy-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run Phoxsee Privacy Scan
+        id: phoxsee
+        env:
+          PHOXSEE_URL: ${{ github.event.inputs.url || 'https://your-staging.example.com' }}
+        run: |
+          RESULT=$(curl -s -X POST "${PHOXSEE_API_URL:-http://localhost:3001}/api/v1/scan" \
+            -H "Authorization: Bearer ${{ secrets.PHOXSEE_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d "{\"url\":\"$PHOXSEE_URL\",\"depth\":\"standard\",\"failOnRiskAbove\":50}")
+
+          SCAN_ID=$(echo $RESULT | jq -r '.scanId')
+          echo "scan_id=$SCAN_ID" >> $GITHUB_OUTPUT
+          echo "Starting scan $SCAN_ID..."
+
+          # Poll until complete (max 10 minutes)
+          for i in $(seq 1 60); do
+            sleep 10
+            RESPONSE=$(curl -s "${PHOXSEE_API_URL:-http://localhost:3001}/api/v1/scan/$SCAN_ID" \
+              -H "Authorization: Bearer ${{ secrets.PHOXSEE_API_KEY }}")
+            
+            STATUS=$(echo $RESPONSE | jq -r '.status')
+            echo "Poll $i: status=$STATUS"
+            
+            if [ "$STATUS" = "completed" ]; then
+              GATE=$(echo $RESPONSE | jq -r '.buildGate.passed')
+              SCORE=$(echo $RESPONSE | jq -r '.riskScore')
+              LEVEL=$(echo $RESPONSE | jq -r '.riskLevel')
+              VIOLATIONS=$(echo $RESPONSE | jq -r '.violations | length')
+              
+              echo "risk_score=$SCORE" >> $GITHUB_OUTPUT
+              echo "risk_level=$LEVEL" >> $GITHUB_OUTPUT
+              echo "violations=$VIOLATIONS" >> $GITHUB_OUTPUT
+              echo "build_gate=$GATE" >> $GITHUB_OUTPUT
+              
+              echo ""
+              echo "=== Phoxsee Privacy Scan Results ==="
+              echo "Risk Score: $SCORE/100 ($LEVEL)"
+              echo "Violations: $VIOLATIONS"
+              echo "Build Gate: $GATE"
+              echo "====================================="
+              exit 0
+            fi
+            
+            if [ "$STATUS" = "failed" ]; then
+              echo "Scan processing failed"
+              exit 1
+            fi
+          done
+          
+          echo "Scan timed out after 10 minutes"
+          exit 1
+
+      - name: Block deploy if privacy risk too high
+        if: steps.phoxsee.outputs.build_gate == 'false'
+        run: |
+          echo ""
+          echo "=========================================="
+          echo "  PRIVACY GATE: FAILED"
+          echo "  Risk score ${{ steps.phoxsee.outputs.risk_score }} exceeds threshold 50"
+          echo "  Deploy blocked."
+          echo "=========================================="
+          exit 1
+
+      - name: Privacy gate passed
+        if: steps.phoxsee.outputs.build_gate == 'true'
+        run: |
+          echo ""
+          echo "=========================================="
+          echo "  PRIVACY GATE: PASSED"
+          echo "  Risk score ${{ steps.phoxsee.outputs.risk_score }}/100"
+          echo "=========================================="

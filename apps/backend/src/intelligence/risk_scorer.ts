@@ -1,0 +1,75 @@
+export class PredictiveRiskScorer {
+    model: any;
+
+    constructor() {
+        this.model = this.trainProprietaryModel();
+    }
+
+    trainProprietaryModel() {
+        // Train on OUR proprietary enforcement data
+        // Mocking the loaded dataset/features for the MVP class structure
+        return { status: "trained", features: ["geographic", "industry", "size", "history", "politics"] };
+    }
+
+    calculateRiskScore(websiteData: any, companyInfo: any) {
+        // Our UNIQUE scoring algorithm
+        const baseScore = websiteData.baseViolations * 10 || 50; // Mock base from scan
+
+        // Add proprietary factors:
+        const geographicRisk = this.calculateGeographicRisk(companyInfo.location);
+        const industryRisk = this.calculateIndustryRisk(companyInfo.industry);
+        const sizeRisk = this.calculateSizeRisk(companyInfo.revenue);
+        const timingRisk = this.calculateTimingRisk(); // Based on enforcement cycles
+
+        // PROPRIETARY FORMULA:
+        const finalScore = (
+            baseScore * 0.4 +
+            geographicRisk * 0.25 +
+            industryRisk * 0.20 +
+            sizeRisk * 0.10 +
+            timingRisk * 0.05
+        );
+
+        return {
+            score: Math.min(100, Math.round(finalScore)),
+            breakdown: {
+                baseScore,
+                geographicRisk,
+                industryRisk,
+                sizeRisk,
+                timingRisk
+            },
+            predictions: this.predictEnforcementTiming(finalScore),
+            recommendations: this.generatePriorityActions(finalScore)
+        };
+    }
+
+    private calculateGeographicRisk(location: string): number {
+        const riskMap: any = { 'US-CA': 90, 'EU': 95, 'US-NY': 80 };
+        return riskMap[location] || 40;
+    }
+
+    private calculateIndustryRisk(industry: string): number {
+        const riskMap: any = { 'Healthcare': 100, 'Finance': 95, 'Tech': 85 };
+        return riskMap[industry] || 50;
+    }
+
+    private calculateSizeRisk(revenue: number): number {
+        return revenue > 10000000 ? 90 : 30;
+    }
+
+    private calculateTimingRisk(): number {
+        return 85; // Current high enforcement window
+    }
+
+    private predictEnforcementTiming(score: number) {
+        if (score > 80) return "IMMEDIATE (Within 30 days)";
+        if (score > 50) return "High likelihood in Q3";
+        return "Low immediate risk";
+    }
+
+    private generatePriorityActions(score: number) {
+        if (score > 80) return ["Engage legal counsel", "Stop all non-essential data processing"];
+        return ["Update privacy policy", "Review vendor contracts"];
+    }
+}

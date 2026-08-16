@@ -1,0 +1,16 @@
+
+> phoxsee-frontend@1.0.0 dev
+> next dev
+
+  ▲ Next.js 14.2.5
+  - Local:        http://localhost:3000
+  - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 6.8s
+ ○ Compiling / ...
+ ✓ Compiled / in 12.6s (628 modules)
+ GET / 200 in 13359ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 7.6s (340 modules)
+ GET /favicon.ico 200 in 7927ms

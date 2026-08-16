@@ -1,0 +1,81 @@
+
+> phoxsee-backend@1.0.0 dev
+> ts-node-dev src/index.ts
+
+[INFO] 19:52:39 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 5.9.3)
+Scan Queue Initialized (Bull) timeout=300000ms attempts=2 lock=180000ms stalledInterval=30000ms redis=localhost:6379/0
+[RealCookieDatabase] Loaded 35 verified signatures from 22 companies
+[RealCookieDatabase] Risk distribution: { medium: 6, low: 9, high: 20 }
+{"level":30,"time":1776696773614,"pid":10832,"hostname":"DESKTOP-KB658MR","msg":"SKIP_DB=true, skipping database migrations"}
+Successfully connected to Redis
+{"level":30,"time":1776696773794,"pid":10832,"hostname":"DESKTOP-KB658MR","msg":"Server listening at http://127.0.0.1:3001"}
+{"level":30,"time":1776696773794,"pid":10832,"hostname":"DESKTOP-KB658MR","msg":"Server listening at http://192.168.1.5:3001"}
+[19:52:53.592] [32mINFO[39m (10832): [36mQueue configuration loaded[39m
+    [35mqueue[39m: "website_scan"
+    [35mredisUrl[39m: "redis://localhost:6379"
+    [35museBullQueue[39m: false
+    [35msimpleAuthEnabled[39m: true
+    [35mqueueInlineFallbackMs[39m: 75000
+[19:52:53.593] [32mINFO[39m (10832): [36mBull queue disabled (USE_BULL_QUEUE=false). Scans run in inline background mode.[39m
+[19:52:53.650] [32mINFO[39m (10832): [36mLoaded verified cookies into analyzer cache[39m
+    [35mcount[39m: 0
+[19:52:53.795] [32mINFO[39m (10832): [36mServer listening on http://localhost:3001[39m
+{"level":30,"time":1776706867072,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-1","req":{"method":"POST","url":"/scan","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60487},"msg":"incoming request"}
+Launching Chromium...
+{"level":30,"time":1776706867109,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-1","res":{"statusCode":200},"responseTime":34.33100003004074,"msg":"request completed"}
+Chromium launched successfully.
+New browser context created. Active: 1
+Browser context released. Active: 0
+{"level":30,"time":1776706910667,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-2","req":{"method":"GET","url":"/scan/1150393d-f516-485d-bbad-2d90884ede0a","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":50517},"msg":"incoming request"}
+{"level":30,"time":1776706910670,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-2","res":{"statusCode":200},"responseTime":2.358399987220764,"msg":"request completed"}
+{"level":30,"time":1776707056170,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-3","req":{"method":"OPTIONS","url":"/auth/login","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056175,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-3","res":{"statusCode":204},"responseTime":4.2281999588012695,"msg":"request completed"}
+{"level":30,"time":1776707056180,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-4","req":{"method":"POST","url":"/auth/login","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056239,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-4","res":{"statusCode":200},"responseTime":58.7146999835968,"msg":"request completed"}
+{"level":30,"time":1776707056337,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-5","req":{"method":"OPTIONS","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056340,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-5","res":{"statusCode":204},"responseTime":1.8414999842643738,"msg":"request completed"}
+{"level":30,"time":1776707056344,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-6","req":{"method":"OPTIONS","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056346,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-6","res":{"statusCode":204},"responseTime":1.598300039768219,"msg":"request completed"}
+{"level":30,"time":1776707056352,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-7","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056363,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-7","res":{"statusCode":200},"responseTime":10.65149998664856,"msg":"request completed"}
+{"level":30,"time":1776707056369,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-8","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056374,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-8","res":{"statusCode":200},"responseTime":4.394999980926514,"msg":"request completed"}
+{"level":30,"time":1776707056401,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-9","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707056405,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-9","res":{"statusCode":200},"responseTime":3.6834999918937683,"msg":"request completed"}
+{"level":30,"time":1776707070234,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-a","req":{"method":"OPTIONS","url":"/scan","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707070236,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-a","res":{"statusCode":204},"responseTime":1.8421000242233276,"msg":"request completed"}
+{"level":30,"time":1776707070243,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-b","req":{"method":"POST","url":"/scan","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707070247,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-b","res":{"statusCode":200},"responseTime":3.455999970436096,"msg":"request completed"}
+New browser context created. Active: 1
+{"level":30,"time":1776707072735,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-c","req":{"method":"GET","url":"/scan/6fcdb4e0-3aa0-4003-acd3-16f61619a847","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707072741,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-c","res":{"statusCode":200},"responseTime":4.448799967765808,"msg":"request completed"}
+{"level":30,"time":1776707072747,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-d","req":{"method":"GET","url":"/scan/6fcdb4e0-3aa0-4003-acd3-16f61619a847","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707072750,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-d","res":{"statusCode":200},"responseTime":2.535199999809265,"msg":"request completed"}
+Browser context released. Active: 0
+🔍 Found 4 unknown cookies for research: AEC, __Secure-BUCKET, __Secure-STRP, NID
+{"level":30,"time":1776707075819,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-e","req":{"method":"GET","url":"/scan/6fcdb4e0-3aa0-4003-acd3-16f61619a847","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707075822,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-e","res":{"statusCode":200},"responseTime":2.135300040245056,"msg":"request completed"}
+{"level":30,"time":1776707078733,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-f","req":{"method":"GET","url":"/scan/6fcdb4e0-3aa0-4003-acd3-16f61619a847","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707078736,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-f","res":{"statusCode":200},"responseTime":2.6676999926567078,"msg":"request completed"}
+{"level":30,"time":1776707089444,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-g","req":{"method":"GET","url":"/scan/report/6fcdb4e0-3aa0-4003-acd3-16f61619a847/pdf","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707089467,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-g","res":{"statusCode":200},"responseTime":22.584500014781952,"msg":"request completed"}
+{"level":30,"time":1776707106229,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-h","req":{"method":"OPTIONS","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707106231,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-h","res":{"statusCode":204},"responseTime":1.1259999871253967,"msg":"request completed"}
+{"level":30,"time":1776707106231,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-i","req":{"method":"OPTIONS","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707106232,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-i","res":{"statusCode":204},"responseTime":0.4818999767303467,"msg":"request completed"}
+{"level":30,"time":1776707106235,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-j","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707106237,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-j","res":{"statusCode":200},"responseTime":1.7682999968528748,"msg":"request completed"}
+{"level":30,"time":1776707106238,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-k","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707106240,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-k","res":{"statusCode":200},"responseTime":2.250699996948242,"msg":"request completed"}
+{"level":30,"time":1776707106250,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-l","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707106252,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-l","res":{"statusCode":200},"responseTime":1.9569000005722046,"msg":"request completed"}
+{"level":30,"time":1776707114288,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-m","req":{"method":"OPTIONS","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707114290,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-m","res":{"statusCode":204},"responseTime":1.3863000273704529,"msg":"request completed"}
+{"level":30,"time":1776707114291,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-n","req":{"method":"OPTIONS","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707114292,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-n","res":{"statusCode":204},"responseTime":0.9523000121116638,"msg":"request completed"}
+{"level":30,"time":1776707114297,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-o","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":57409},"msg":"incoming request"}
+{"level":30,"time":1776707114299,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-o","res":{"statusCode":200},"responseTime":1.9172999858856201,"msg":"request completed"}
+{"level":30,"time":1776707114300,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-p","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707114302,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-p","res":{"statusCode":200},"responseTime":2.1877999901771545,"msg":"request completed"}
+{"level":30,"time":1776707114314,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-q","req":{"method":"GET","url":"/scans","host":"localhost:3001","remoteAddress":"127.0.0.1","remotePort":60919},"msg":"incoming request"}
+{"level":30,"time":1776707114316,"pid":10832,"hostname":"DESKTOP-KB658MR","reqId":"req-q","res":{"statusCode":200},"responseTime":1.9811000227928162,"msg":"request completed"}

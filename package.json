@@ -1,0 +1,18 @@
+{
+  "name": "work",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "stack:start": "powershell -ExecutionPolicy Bypass -File ./scripts/start_stack.ps1",
+    "stack:stop": "powershell -ExecutionPolicy Bypass -File ./scripts/stop_stack.ps1",
+    "stack:doctor": "powershell -ExecutionPolicy Bypass -File ./scripts/doctor_stack.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "description": ""
+}

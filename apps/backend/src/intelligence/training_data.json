@@ -1,0 +1,93 @@
+[
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T13:17:42.138Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T15:18:25.378Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T16:53:02.933Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T16:58:15.917Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T16:59:31.295Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T17:07:33.647Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T18:01:25.297Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T18:01:25.357Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T18:10:38.833Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T18:27:24.561Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T18:54:56.312Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T18:54:56.328Z"
+  },
+  {
+    "domain": "example.com",
+    "patterns": [],
+    "riskScore": 0,
+    "violations": [],
+    "timestamp": "2026-02-21T19:30:11.157Z"
+  }
+]
